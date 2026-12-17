@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>المليونير</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#04150f;--bg2:#06231c;--card:#0a2e24;--card2:#0d3a2d;--gold:#e8c15a;--gold2:#f5d67b;--txt:#f3ecd9;--mut:#9db8ab;--red:#e06c5a;--grn:#4cc38a;--vio:#9a7bff;--line:#17503e}
+html,body{margin:0;padding:0;background:radial-gradient(120% 60% at 50% 0%,#0b3d2c 0%,var(--bg) 60%);color:var(--txt);font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;min-height:100%}
+body{padding:calc(10px + env(safe-area-inset-top)) 12px calc(92px + env(safe-area-inset-bottom))}
+h1{font-size:22px;margin:2px 0;color:var(--gold2)}
+h2{font-size:17px;margin:14px 0 8px;color:var(--gold2)}
+h3{font-size:15px;margin:6px 0}
+.small{font-size:12px;color:var(--mut);line-height:1.7}
+.gold{color:var(--gold2);font-weight:700}
+.hud{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:14px;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.money{font-size:30px;font-weight:800;color:var(--gold2);direction:ltr;unicode-bidi:embed}
+.sub{font-size:13px;color:var(--mut);margin-top:2px}
+.bar{height:10px;background:#052018;border-radius:6px;overflow:hidden;margin:10px 0 4px;border:1px solid var(--line)}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,#b8860b,var(--gold2));width:0%}
+.tapwrap{text-align:center;margin:18px 0 6px}
+#tapBtn{width:190px;height:190px;border-radius:50%;border:4px solid var(--gold);background:radial-gradient(circle at 35% 30%,#ffe9a8,#e8c15a 45%,#a97b12 100%);color:#3a2a00;font-size:24px;font-weight:900;box-shadow:0 12px 34px rgba(232,193,90,.35),inset 0 -10px 22px rgba(0,0,0,.25);cursor:pointer;touch-action:manipulation}
+#tapBtn:active{transform:scale(.96)}
+.card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:12px;margin:10px 0}
+.row{display:flex;align-items:center;gap:10px}
+.grow{flex:1;min-width:0}
+.ico{font-size:30px;width:48px;height:48px;display:flex;align-items:center;justify-content:center;background:#052018;border:1px solid var(--line);border-radius:14px;flex:none}
+button.act{min-height:48px;min-width:96px;padding:10px 14px;border-radius:14px;border:1px solid var(--gold);background:linear-gradient(180deg,var(--gold2),var(--gold));color:#3a2a00;font-weight:800;font-size:14px;cursor:pointer;touch-action:manipulation}
+button.act:disabled{opacity:.35;border-color:var(--line);background:#123c2e;color:var(--mut)}
+button.ghost{min-height:48px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:#0a2e24;color:var(--txt);font-weight:700;font-size:14px;cursor:pointer}
+button.danger{border-color:var(--red);color:#ffb3a6}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:6px 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:44px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:#082a20;color:var(--mut);font-weight:700;font-size:14px;cursor:pointer}
+.chip.on{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#3a2a00;border-color:var(--gold)}
+nav{position:fixed;left:0;right:0;bottom:0;background:rgba(4,26,19,.97);border-top:1px solid var(--line);display:flex;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:50}
+nav button{flex:1;background:none;border:none;color:var(--mut);font-size:12px;font-weight:700;min-height:56px;cursor:pointer;border-radius:12px;position:relative}
+nav button .ni{display:block;font-size:22px;margin-bottom:2px}
+nav button.on{color:var(--gold2)}
+.badge{position:absolute;top:2px;inset-inline-start:calc(50% - 26px);background:var(--red);color:#fff;font-size:10px;min-width:18px;height:18px;border-radius:9px;line-height:18px;padding:0 4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#052018;border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
+.stat b{display:block;font-size:17px;color:var(--gold2)}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mut)}
+.tag.npc{color:#ffd9a8;border-color:#7a5a1e}
+#toast{position:fixed;bottom:calc(96px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#0d3a2d;border:1px solid var(--gold);color:var(--txt);padding:12px 18px;border-radius:14px;font-weight:700;z-index:90;display:none;max-width:92vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;z-index:80;padding:16px}
+.modal .box{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--gold);border-radius:20px;padding:20px;max-width:440px;width:100%;max-height:88vh;overflow:auto}
+textarea,input[type=text]{width:100%;background:#052018;color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:14px;min-height:48px}
+.float{position:fixed;color:var(--gold2);font-weight:900;font-size:20px;pointer-events:none;z-index:60;animation:up 1s ease-out forwards;text-shadow:0 2px 8px #000}
+@keyframes up{to{transform:translateY(-90px);opacity:0}}
+.wheel{width:230px;height:230px;border-radius:50%;margin:12px auto;border:6px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:44px;background:conic-gradient(#0d3a2d 0 45deg,#e8c15a 45deg 90deg,#0d3a2d 90deg 135deg,#9a7bff 135deg 180deg,#0d3a2d 180deg 225deg,#4cc38a 225deg 270deg,#0d3a2d 270deg 315deg,#e06c5a 315deg 360deg);transition:transform 3.2s cubic-bezier(.12,.8,.16,1)}
+.pos{color:var(--grn)}.neg{color:var(--red)}
+.memgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.memgrid button{min-height:56px;font-size:24px;border-radius:12px;border:1px solid var(--line);background:#052018;color:var(--txt)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<nav id="nav"></nav>
+<div id="toast"></div>
+<div class="modal" id="modal"><div class="box" id="modalBox"></div></div>
+<script>
+"use strict";
+/* ===== المليونير — نسخة APK مدمجة أوفلاين، حفظ تلقائي على الجهاز ===== */
+var SAVE_KEY="millionaire_apk_v2";
+function $(id){return document.getElementById(id)}
+function now(){return Date.now()}
+function dayKey(t){var d=new Date(t||now());return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function weekKey(t){var d=new Date(t||now());var one=new Date(d.getFullYear(),0,1);var w=Math.ceil((((d-one)/864e5)+one.getDay()+1)/7);return d.getFullYear()+"-W"+w}
+function fmt(n){if(!isFinite(n))return"∞";var neg=n<0;n=Math.abs(n);var u=[""," ألف"," مليون"," مليار"," تريليون"," كوادريليون"," كوينتيليون"];var i=0;while(n>=1000&&i<u.length-1){n/=1000;i++}var s=i===0?Math.floor(n).toLocaleString("en-US"):(n>=100?n.toFixed(0):n>=10?n.toFixed(1):n.toFixed(2));return(neg?"-":"")+s+u[i]}
+function fmtFull(n){return Math.floor(n).toLocaleString("en-US")}
+function pct(n){return (n>=0?"+":"")+n.toFixed(1)+"%"}
+function seededRand(seed){var x=Math.sin(seed)*10000;return x-Math.floor(x)}
+function hashStr(s){var h=0;for(var i=0;i<s.length;i++){h=(h<<5)-h+s.charCodeAt(i);h|=0}return Math.abs(h)}
+
+var BUSINESSES=[
+["🍋","عربية ليمون","بداية الحكاية من الشارع",15,1],
+["☕","قهوة بلدي","زباين ثابتين طول اليوم",100,6],
+["🍔","مطعم برجر","طوابير في الويك إند",1100,45],
+["🛒","سوبر ماركت","كل احتياجات الحارة",12000,320],
+["🚕","أسطول تاكسي","عربيات شغالة 24 ساعة",130000,2400],
+["🏨","فندق صغير","نزلاء من كل المحافظات",1400000,19000],
+["🏢","برج إداري","مكاتب شركات عالمية",20000000,150000],
+["🏭","مصنع أغذية","توزيع على مستوى الجمهورية",330000000,1200000],
+["✈️","شركة طيران","رحلات داخلية وخارجية",5100000000,9800000],
+["🛢️","حقول نفط","ذهب أسود من الصحرا",75000000000,80000000],
+["🏦","بنك خاص","فلوس الناس بتشتغل عندك",1000000000000,650000000],
+["📱","شركة اتصالات","ملايين المشتركين",14000000000000,5400000000],
+["🛰️","أقمار صناعية","تغطية من الفضاء",200000000000000,45000000000],
+["🚀","شركة فضاء","رحلات للقمر",3000000000000000,380000000000],
+["🌍","إمبراطورية عالمية","فروع في كل قارة",45000000000000000,3200000000000],
+["👑","مشروع عملاق: مدينة ذهبية","مدينة كاملة باسمك",700000000000000000,27000000000000],
+["💎","مشروع عملاق: مناجم ألماس","أندر أحجار الأرض",10000000000000000000,230000000000000],
+["🏝️","مشروع عملاق: جزر خاصة","أرخبيل فاخر",150000000000000000000,1900000000000000],
+["🌌","مشروع عملاق: محطة مدارية","فندق بين النجوم",2200000000000000000000,16000000000000000],
+["🪐","مشروع عملاق: مستعمرة مريخ","أول مدينة على المريخ",33000000000000000000000,140000000000000000],
+["♾️","مشروع عملاق: بوابة الكون","ثروة بلا حدود",500000000000000000000000,1200000000000000000]
+];
+var STAGES=[[0,"مبتدئ"],[1000,"طموح"],[10000,"رائد أعمال"],[100000,"تاجر ناجح"],[1000000,"مليونير"],[10000000,"مليونير صاعد"],[100000000,"رجل أعمال"],[1000000000,"ملياردير"],[10000000000,"قطب أعمال"],[100000000000,"إمبراطور السوق"],[1000000000000,"تريليونير"],[10000000000000,"المليونير الأسطوري"],[100000000000000,"سيد الذهب"],[1000000000000000,"ملك الإمبراطوريات"],[10000000000000000,"حاكم الأسواق"],[100000000000000000,"أسطورة الثروة"],[1000000000000000000,"سيد المجرة"],[10000000000000000000,"سيد الثروة الكونية"]];
+var STAFF=[["مساعد مبتدئ",2,500],["مدير فرع",5,5000],["مدير إقليمي",9,60000],["مدير تنفيذي",14,800000],["أسطورة إدارة",20,12000000]];
+var EG_ASSETS=[["gold","🥇","الذهب",3200],["dollar","💵","الدولار",48],["stocks","📈","البورصة المصرية",100],["realestate","🏠","العقارات",1000000]];
+var GLOBAL_SECTORS=[["tech","💻","التكنولوجيا",500],["energy","⚡","الطاقة",300],["pharma","💊","الأدوية",420],["ai","🤖","الذكاء الاصطناعي",800],["space","🚀","الفضاء",650],["green","🌱","الطاقة الخضراء",260]];
+var CRISES=[["أزمة سيولة","الأسواق متوترة والسيولة قليلة","stocks"],["موجة غلاء","الأسعار بتولع في كل حتة","realestate"],["هبوط مفاجئ للبورصة","المؤشر نزل بقوة","stocks"],["أزمة طاقة","أسعار الطاقة في السما","gold"],["تقلب عملة","الدولار بيتحرك بعنف","dollar"],["ركود مؤقت","الطلب قل على كل حاجة","realestate"],["فقاعة عقارية","العقارات سخنة زيادة","realestate"]];
+var NATIONAL=[["🇪🇬","العاصمة الجديدة","مدينة ذكية من الصفر",5000000],["🚇","مترو الأنفاق الكبير","خطوط تربط المحافظات",50000000],["🌉","جسر النيل العملاق","أطول جسر في المنطقة",500000000],["🏜️","استصلاح الصحراء","مليون فدان أخضر",5000000000],["⚓","ميناء عالمي","بوابة التجارة بين القارات",50000000000],["🛰️","برنامج الفضاء الوطني","قمر صناعي مصري",500000000000],["🌌","محطة النجوم","حضور دائم في المدار",5000000000000]];
+var MUSEUM_SECTIONS=["عملات نادرة","ذهب ومجوهرات","سيارات كلاسيك","لوحات فنية","ساعات فاخرة","آثار مصرية","تقنية نادرة","كنوز أسطورية"];
+var RARITIES=["عادية","نادرة","ملحمية","أسطورية","أسطورية كبرى"];
+var HEIRS=[["الوريث التجاري","+10% دخل مشاريع"],["الوريث المستثمر","+10% أرباح أسواق"],["الوريث النشيط","+25% قوة النقر"],["الوريث المحظوظ","جوائز عجلة أفضل"],["الوريث البنّاء","خصم 10% على المشاريع"]];
+var ACHIEVEMENTS=[
+["first_tap","أول نقرة","انقر مرة واحدة",function(s){return s.stats.taps>=1}],
+["taps1k","إصبع ذهبي","1000 نقرة",function(s){return s.stats.taps>=1000}],
+["rich1m","أول مليون","ثروة مليون جنيه",function(s){return s.totalEarned>=1e6}],
+["rich1b","ملياردير","ثروة مليار جنيه",function(s){return s.totalEarned>=1e9}],
+["rich1t","تريليونير","ثروة تريليون جنيه",function(s){return s.totalEarned>=1e12}],
+["biz10","إمبراطورية صغيرة","10 مشاريع",function(s){return totalBiz(s)>=10}],
+["biz100","إمبراطورية كبيرة","100 مشروع",function(s){return totalBiz(s)>=100}],
+["types10","تنويع ذكي","10 أنواع مشاريع",function(s){return bizTypes(s)>=10}],
+["wheel5","محظوظ","5 مرات عجلة الحظ",function(s){return s.stats.wheel>=5}],
+["contracts10","رجل عقود","10 عقود منجزة",function(s){return s.stats.contracts>=10}],
+["museum10","جامع كنوز","10 قطع متحف",function(s){return Object.keys(s.museum).length>=10}],
+["auction3","ملك المزادات","الفوز بـ3 مزادات",function(s){return s.stats.auctionsWon>=3}],
+["national1","باني الوطن","إكمال مشروع قومي",function(s){return s.nationalDone>=1}],
+["prestige1","إرث جديد","تنفيذ الإرث مرة",function(s){return s.legacyCount>=1}],
+["streak7","مواظب","7 أيام متتالية",function(s){return s.streak>=7}]
+];
+
+function totalBiz(s){return s.biz.reduce(function(a,b){return a+b},0)}
+function bizTypes(s){return s.biz.filter(function(x){return x>0}).length}
+function stageFor(wealth){var cur=STAGES[0],next=null;for(var i=0;i<STAGES.length;i++){if(wealth>=STAGES[i][0])cur=STAGES[i];else{next=STAGES[i];break}}return{cur:cur,next:next}}
+function bizCost(i,owned){return Math.ceil(BUSINESSES[i][3]*Math.pow(1.15,owned))}
+function defaultState(){return{
+ v:2,money:0,totalEarned:0,tapLevel:0,biz:BUSINESSES.map(function(){return 0}),
+ stars:0,legacyCount:0,heir:-1,hq:0,staff:[0,0,0,0,0],staffPaidDay:"",staffUnpaid:false,
+ streak:0,lastDay:"",wheelDay:"",contractsDay:"",contracts:[],missionsWeek:"",missions:{},missionsClaimed:{},
+ achievements:{},egHold:{},globalHold:{},crisis:null,crisisNext:0,insurance:0,
+ museum:{},museumFav:{},shards:0,auction:null,national:[0,0,0,0,0,0,0],nationalPaid:[0,0,0,0,0,0,0],nationalDone:0,
+ clubName:"",clubProject:0,clubContributed:0,seasonStart:now(),seasonXP:0,seasonClaimed:{},
+ miniDay:"",miniCash:0,miniBest:{},eventNext:0,newsIdx:0,created:now(),lastSeen:now(),
+ stats:{taps:0,wheel:0,contracts:0,auctionsWon:0,miniPlayed:0,events:0}
+}}
+function migrate(s){var d=defaultState();if(!s||typeof s!=="object")return d;
+ for(var k in d){if(s[k]===undefined)s[k]=d[k]}
+ if(!Array.isArray(s.biz)||s.biz.length<BUSINESSES.length){var b=d.biz;if(Array.isArray(s.biz))for(var i=0;i<Math.min(s.biz.length,b.length);i++)b[i]=s.biz[i]||0;s.biz=b}
+ s.stats=Object.assign(d.stats,s.stats||{});return s}
+function serialize(s){return JSON.stringify(s)}
+function deserialize(txt){return migrate(JSON.parse(txt))}
+function encodeSave(s){return btoa(unescape(encodeURIComponent(serialize(s))))}
+function decodeSave(code){return deserialize(decodeURIComponent(escape(atob(code.trim()))))}
+function multipliers(s){
+ var m=1+s.stars*0.02; /* نجوم الإرث */
+ m*=1+s.hq*0.04; /* مقر الإمبراطورية حتى +20% */
+ if(!s.staffUnpaid){var sp=0;for(var i=0;i<5;i++)sp+=s.staff[i]*STAFF[i][1];m*=1+Math.min(sp,60)/100}
+ if(s.heir===0)m*=1.10;
+ if(s.crisis&&s.crisis.until>now())m*=1-s.crisis.hit/100*(s.insurance>now()?0.3:1);
+ return m}
+function perSec(s){var base=0;for(var i=0;i<BUSINESSES.length;i++)base+=s.biz[i]*BUSINESSES[i][4];return base*multipliers(s)}
+function tapValue(s){var v=Math.pow(2,s.tapLevel);v*=1+s.stars*0.02;if(s.heir===2)v*=1.25;return v}
+function tapUpgradeCost(s){return Math.ceil(50*Math.pow(3.2,s.tapLevel))}
+function staffSalary(s){var t=0;for(var i=0;i<5;i++)t+=s.staff[i]*STAFF[i][2];return t}
+function priceAt(base,seedKey,periodMs,amp){var slot=Math.floor(now()/periodMs);var r=seededRand(hashStr(seedKey)+slot*7919);var r2=seededRand(hashStr(seedKey)+(slot-1)*7919);return{price:base*(1+(r-0.5)*2*amp),change:(r-r2)*2*amp*100}}
+function egPrice(id){var a=EG_ASSETS.filter(function(x){return x[0]===id})[0];return priceAt(a[3],"eg-"+id,10*60*1000,0.06)}
+function globalPrice(id){var a=GLOBAL_SECTORS.filter(function(x){return x[0]===id})[0];return priceAt(a[3],"gl-"+id,5*60*1000,0.08)}
+
+var S=defaultState();
+var ui={tab:"home",sub:{empire:"biz",markets:"eg",act:"daily",more:"museum"}};
+function save(){try{S.lastSeen=now();localStorage.setItem(SAVE_KEY,serialize(S))}catch(e){}}
+function load(){try{var t=localStorage.getItem(SAVE_KEY);if(t)S=deserialize(t)}catch(e){S=defaultState()}}
+function toast(msg){var t=$("toast");t.textContent=msg;t.style.display="block";clearTimeout(t._h);t._h=setTimeout(function(){t.style.display="none"},2800)}
+function earn(n){S.money+=n;S.totalEarned+=Math.max(0,n);S.seasonXP+=Math.min(50,Math.log10(Math.max(1,n)))}
+function spend(n){if(S.money<n)return false;S.money-=n;return true}
+function checkAchievements(){var got=[];ACHIEVEMENTS.forEach(function(a){if(!S.achievements[a[0]]&&a[3](S)){S.achievements[a[0]]=now();got.push(a[1]);grantPiece("إنجاز: "+a[1])}});if(got.length)toast("🏆 إنجاز جديد: "+got.join("، "))}
+function grantPiece(source){var sec=Math.floor(Math.random()*8);var roll=Math.random();var rar=roll>0.97?4:roll>0.88?3:roll>0.65?2:roll>0.35?1:0;
+ var names=["قطعة ذهبية","تحفة نادرة","كنز مخفي","أيقونة فاخرة","جوهرة براقة","عملة تاريخية","ساعة ملكية","لوحة أصلية"];
+ var id="p"+hashStr(source+sec+rar+Object.keys(S.museum).length);
+ if(S.museum[id]){S.shards+=5;return null}
+ S.museum[id]={name:names[sec]+" — "+MUSEUM_SECTIONS[sec],sec:sec,rar:rar,src:source,at:now()};return S.museum[id]}
+
+var TABS=[["home","🏠","الرئيسية"],["empire","👑","إمبراطوريتي"],["markets","📊","الأسواق"],["act","🎯","الأنشطة"],["more","☰","المزيد"]];
+function badges(){var b={act:0,more:0};if(S.wheelDay!==dayKey())b.act++;if(S.lastDay!==dayKey())b.act++;
+ S.contracts.forEach(function(c){if(!c.claimed&&contractDone(c))b.act++});
+ if(S.auction&&S.auction.until>now())b.more++;return b}
+function renderNav(){var b=badges();$("nav").innerHTML=TABS.map(function(t){
+ return '<button class="'+(ui.tab===t[0]?"on":"")+'" onclick="go(\''+t[0]+'\')"><span class="ni">'+t[1]+'</span>'+t[2]+(b[t[0]]?'<span class="badge">'+b[t[0]]+'</span>':"")+"</button>"}).join("")}
+function go(tab){ui.tab=tab;render();window.scrollTo(0,0)}
+function setSub(group,val){ui.sub[group]=val;render()}
+function chips(group,items){return '<div class="chips">'+items.map(function(it){
+ return '<button class="chip '+(ui.sub[group]===it[0]?"on":"")+'" onclick="setSub(\''+group+'\',\''+it[0]+'\')">'+it[1]+"</button>"}).join("")+"</div>"}
+function hud(){var st=stageFor(S.totalEarned);var prog=st.next?Math.min(100,S.totalEarned/st.next[0]*100):100;
+ return '<div class="hud"><h1>👑 المليونير</h1><div class="money" id="hudMoney">'+fmt(S.money)+' ج.م</div>'+
+ '<div class="sub">الدخل: <span class="gold" id="hudPerSec">'+fmt(perSec(S))+'</span> ج.م/ثانية • النقرة: <span class="gold">'+fmt(tapValue(S))+'</span> ج.م'+(S.stars?' • ⭐ '+S.stars:"")+'</div>'+
+ '<div class="sub">اللقب: <b class="gold">'+st.cur[1]+'</b>'+(st.next?' — التالي: '+st.next[1]+' عند '+fmt(st.next[0]):" — وصلت للقمة!")+'</div>'+
+ '<div class="bar"><i style="width:'+prog+'%"></i></div>'+
+ (S.crisis&&S.crisis.until>now()?'<div class="sub neg">⚠️ أزمة جارية: '+S.crisis.name+' (دخل أقل '+S.crisis.hit+'%)</div>':"")+
+ (S.staffUnpaid?'<div class="sub neg">⚠️ مرتبات الفريق غير مدفوعة — مكافآتهم متوقفة</div>':"")+"</div>"}
+function render(){renderNav();var h=hud();
+ if(ui.tab==="home")h+=viewHome();
+ else if(ui.tab==="empire")h+=viewEmpire();
+ else if(ui.tab==="markets")h+=viewMarkets();
+ else if(ui.tab==="act")h+=viewAct();
+ else h+=viewMore();
+ $("app").innerHTML=h}
+function viewHome(){
+ var dailyReady=S.lastDay!==dayKey(),wheelReady=S.wheelDay!==dayKey();
+ var h='<div class="tapwrap"><button id="tapBtn" onclick="doTap(event)">💰<br>اكسب</button>'+
+ '<div class="small">كل نقرة = '+fmt(tapValue(S))+' ج.م</div></div>';
+ h+='<div class="grid"><div class="stat"><b>'+fmt(S.totalEarned)+'</b>إجمالي الثروة</div>'+
+ '<div class="stat"><b>'+totalBiz(S)+'</b>مشروع</div>'+
+ '<div class="stat"><b>🔥 '+S.streak+'</b>أيام متتالية</div>'+
+ '<div class="stat"><b>'+Object.keys(S.achievements).length+"/"+ACHIEVEMENTS.length+'</b>إنجاز</div></div>';
+ h+='<h2>🎁 مكافآت اليوم</h2>';
+ h+='<div class="card row"><div class="ico">📅</div><div class="grow"><h3>مكافأة يومية</h3><div class="small">سلسلة '+S.streak+' يوم — المكافأة بتكبر مع المواظبة</div></div>'+
+ '<button class="act" '+(dailyReady?"":"disabled")+' onclick="claimDaily()">'+(dailyReady?"استلم":"تمت ✓")+"</button></div>";
+ h+='<div class="card row"><div class="ico">🎡</div><div class="grow"><h3>عجلة الحظ</h3><div class="small">لفة مجانية كل يوم</div></div>'+
+ '<button class="act" '+(wheelReady?"":"disabled")+' onclick="openWheel()">'+(wheelReady?"العب":"بكرة ✓")+"</button></div>";
+ h+='<div class="card row"><div class="ico">👆</div><div class="grow"><h3>قوة النقر — مستوى '+S.tapLevel+'</h3><div class="small">النقرة الجاية: '+fmt(Math.pow(2,S.tapLevel+1)*(1+S.stars*0.02))+' ج.م</div></div>'+
+ '<button class="act" '+(S.money>=tapUpgradeCost(S)?"":"disabled")+' onclick="upgradeTap()">'+fmt(tapUpgradeCost(S))+" ج.م</button></div>";
+ h+='<div class="card"><h3>📰 أخبار السوق</h3><div class="small">'+marketNews()+'</div></div>';
+ h+='<div class="card row"><div class="ico">🤔</div><div class="grow"><h3>قرار استثماري</h3><div class="small">فرصة ومخاطرة — قرارك يفرق</div></div>'+
+ '<button class="ghost" onclick="openEvent()">واجه القرار</button></div>';
+ return h}
+function marketNews(){var pool=["الذهب بيتحرك مع أخبار عالمية متقلبة.","البورصة المصرية بتترقب نتائج الشركات الكبرى.","طلب قوي على العقارات في المدن الجديدة.","الدولار مستقر نسبيًا في التعاملات الرسمية.","قطاع التكنولوجيا بيجذب استثمارات جديدة.","الطاقة الخضراء على رأس أولويات المستثمرين."];
+ return pool[Math.floor(now()/(6*3600*1000))%pool.length]}
+function doTap(ev){var v=tapValue(S);earn(v);S.stats.taps++;
+ if(ev){var f=document.createElement("div");f.className="float";f.textContent="+"+fmt(v);
+  f.style.left=(ev.clientX-20)+"px";f.style.top=(ev.clientY-30)+"px";document.body.appendChild(f);
+  setTimeout(function(){f.remove()},1000)}
+ updateHud();checkAchievements()}
+function updateHud(){var m=$("hudMoney");if(m)m.textContent=fmt(S.money)+" ج.م";var p=$("hudPerSec");if(p)p.textContent=fmt(perSec(S))}
+function upgradeTap(){if(spend(tapUpgradeCost(S))){S.tapLevel++;save();render()}else toast("فلوسك مش كفاية")}
+function claimDaily(){if(S.lastDay===dayKey())return;
+ var yesterday=dayKey(now()-864e5);S.streak=(S.lastDay===yesterday)?S.streak+1:1;S.lastDay=dayKey();
+ var reward=Math.max(100,perSec(S)*300)*(1+Math.min(S.streak,7)*0.25);earn(reward);S.seasonXP+=20;
+ toast("🎁 مكافأة يومية: +"+fmt(reward)+" ج.م (سلسلة "+S.streak+" يوم)");save();checkAchievements();render()}
+function openWheel(){if(S.wheelDay===dayKey())return;
+ showModal('<h2 style="text-align:center">🎡 عجلة الحظ</h2><div class="wheel" id="wheelEl">👑</div>'+
+ '<div style="text-align:center"><button class="act" id="spinBtn" onclick="spinWheel()">لف العجلة</button></div>');
+}
+function spinWheel(){var btn=$("spinBtn");btn.disabled=true;var el=$("wheelEl");
+ var prizes=[0.5,1,2,5,10,25,50,100];var idx=Math.floor(Math.random()*prizes.length);
+ if(S.heir===3&&idx<3)idx+=2;
+ el.style.transform="rotate("+(1440+idx*45)+"deg)";
+ setTimeout(function(){S.wheelDay=dayKey();S.stats.wheel++;
+  var base=Math.max(200,perSec(S)*120);var win=base*prizes[idx];earn(win);
+  if(idx>=6)grantPiece("عجلة الحظ");
+  closeModal();toast("🎡 كسبت +"+fmt(win)+" ج.م من عجلة الحظ!");save();checkAchievements();render()},3300)}
+
+function viewEmpire(){var h=chips("empire",[["biz","🏢 المشاريع"],["hq","🏰 المقر والفريق"],["contracts","📜 العقود"],["legacy","⭐ الإرث"]]);
+ if(ui.sub.empire==="biz"){h+="<h2>مشاريعك ("+totalBiz(S)+")</h2>";
+  BUSINESSES.forEach(function(b,i){var owned=S.biz[i];var cost=bizCost(i,owned);if(S.heir===4)cost=Math.ceil(cost*0.9);
+   var locked=i>0&&S.biz[i-1]===0&&owned===0&&S.totalEarned<b[3]*0.5;
+   h+='<div class="card row"><div class="ico">'+b[0]+'</div><div class="grow"><h3>'+b[1]+(owned?' <span class="tag">×'+owned+"</span>":"")+'</h3>'+
+   '<div class="small">'+b[2]+"<br>الدخل: "+fmt(b[4])+" ج.م/ثانية"+(owned?" • إجمالي: "+fmt(b[4]*owned)+"/ثانية":"")+"</div></div>"+
+   '<button class="act" '+(S.money>=cost&&!locked?"":"disabled")+' onclick="buyBiz('+i+')">'+(locked?"🔒":fmt(cost)+" ج.م")+"</button></div>"});
+  return h}
+ if(ui.sub.empire==="hq"){
+  var hqCost=[100000,2000000,50000000,2000000000,100000000000][S.hq];
+  h+='<h2>🏰 مقر الإمبراطورية</h2><div class="card"><h3>المستوى '+S.hq+" / 5</h3>"+
+  '<div class="small">كل مستوى +4% دخل مشاريع (حتى +20%). الحالي: +'+(S.hq*4)+"%</div>"+
+  (S.hq<5?'<button class="act" '+(S.money>=hqCost?"":"disabled")+' onclick="upgradeHQ()">ترقية بـ '+fmt(hqCost)+" ج.م</button>":'<span class="tag">أقصى مستوى ✓</span>')+"</div>";
+  h+="<h2>👥 الفريق</h2><div class='small'>المرتبات اليومية: "+fmt(staffSalary(S))+" ج.م — بتتخصم مرة كل يوم، ولو مقدرتش تدفع المكافآت بتقف من غير ما حد يمشي.</div>";
+  STAFF.forEach(function(st,i){var cost=Math.ceil(st[2]*10*Math.pow(1.6,S.staff[i]));
+   h+='<div class="card row"><div class="ico">🧑‍💼</div><div class="grow"><h3>'+st[0]+(S.staff[i]?' <span class="tag">×'+S.staff[i]+"</span>":"")+'</h3>'+
+   '<div class="small">+'+st[1]+"% دخل لكل واحد • مرتب "+fmt(st[2])+" ج.م/يوم</div></div>"+
+   '<button class="act" '+(S.money>=cost&&bizTypes(S)>=3?"":"disabled")+' onclick="hireStaff('+i+')">'+(bizTypes(S)<3?"🔒 3 مشاريع":fmt(cost)+" ج.م")+"</button></div>"});
+  if(S.staffUnpaid)h+='<button class="act" onclick="paySalaries()">ادفع المرتبات المتأخرة ('+fmt(staffSalary(S))+" ج.م)</button>";
+  return h}
+ if(ui.sub.empire==="contracts"){ensureContracts();
+  h+="<h2>📜 عقود اليوم</h2><div class='small'>عقود جديدة كل يوم، والمكافأة على قد دخلك. الاستلام مرة واحدة لكل عقد.</div>";
+  S.contracts.forEach(function(c,i){var done=contractDone(c);
+   h+='<div class="card row"><div class="ico">📜</div><div class="grow"><h3>'+c.title+'</h3>'+
+   '<div class="small">'+c.desc+"<br>المكافأة: <span class='gold'>"+fmt(c.reward)+" ج.م</span> • التقدم: "+fmt(Math.min(contractProgress(c),c.target))+" / "+fmt(c.target)+"</div></div>"+
+   (c.claimed?'<span class="tag">تم ✓</span>':'<button class="act" '+(done?"":"disabled")+' onclick="claimContract('+i+')">'+(done?"استلم":"لسه")+"</button>")+"</div>"});
+  return h}
+ /* legacy */
+ var starsGain=Math.floor(Math.sqrt(S.totalEarned/1e9));
+ h+='<h2>⭐ الإرث (Prestige)</h2><div class="card"><div class="small">ابدأ من جديد مقابل نجوم إرث دائمة: كل نجمة +2% دخل ونقر للأبد. المتحف والمشاريع القومية والإنجازات بتفضل معاك. النجوم الحالية: <b class="gold">'+S.stars+"</b> — لو نفذت دلوقتي هتكسب <b class='gold'>"+starsGain+"</b> نجمة.</div>"+
+ '<h3>اختر الوريث</h3>'+HEIRS.map(function(hr,i){return '<div class="row" style="margin:6px 0"><div class="grow"><b>'+hr[0]+"</b><div class='small'>"+hr[1]+"</div></div>"+
+ '<button class="'+(S.heir===i?"act":"ghost")+'" onclick="pickHeir('+i+')">'+(S.heir===i?"مختار ✓":"اختر")+"</button></div>"}).join("")+
+ '<button class="act" '+(starsGain>0?"":"disabled")+' onclick="confirmLegacy('+starsGain+')">تنفيذ الإرث (+'+starsGain+" ⭐)</button>"+
+ '<div class="small">محتاج ثروة مليار على الأقل لأول نجمة.</div></div>';
+ return h}
+function buyBiz(i){var cost=bizCost(i,S.biz[i]);if(S.heir===4)cost=Math.ceil(cost*0.9);
+ if(spend(cost)){S.biz[i]++;S.seasonXP+=5;save();checkAchievements();render()}else toast("فلوسك مش كفاية")}
+function upgradeHQ(){var cost=[100000,2000000,50000000,2000000000,100000000000][S.hq];
+ if(S.hq<5&&spend(cost)){S.hq++;toast("🏰 المقر بقى مستوى "+S.hq);save();render()}}
+function hireStaff(i){var cost=Math.ceil(STAFF[i][2]*10*Math.pow(1.6,S.staff[i]));
+ if(spend(cost)){S.staff[i]++;save();render()}else toast("فلوسك مش كفاية")}
+function paySalaries(){if(spend(staffSalary(S))){S.staffUnpaid=false;S.staffPaidDay=dayKey();toast("💼 المرتبات اتدفعت والفريق رجع يشتغل بكامل طاقته");save();render()}else toast("لسه مش معاك كفاية")}
+function pickHeir(i){S.heir=i;save();render()}
+function confirmLegacy(gain){showModal("<h2>⭐ تأكيد الإرث</h2><div class='small'>هترجع فلوسك ومشاريعك ومقرك وفريقك لصفر، وتكسب <b class='gold'>"+gain+" نجمة</b> دائمة. المتحف والمشاريع القومية والإنجازات والنجوم القديمة هتفضل. متأكد؟</div>"+
+ '<div class="row" style="margin-top:14px"><button class="act grow" onclick="doLegacy('+gain+')">أيوه، نفّذ الإرث</button><button class="ghost grow" onclick="closeModal()">إلغاء</button></div>')}
+function doLegacy(gain){var keep={museum:S.museum,museumFav:S.museumFav,shards:S.shards,national:S.national,nationalPaid:S.nationalPaid,nationalDone:S.nationalDone,achievements:S.achievements,stars:S.stars+gain,legacyCount:S.legacyCount+1,heir:S.heir,streak:S.streak,lastDay:S.lastDay,seasonStart:S.seasonStart,seasonXP:S.seasonXP,seasonClaimed:S.seasonClaimed,clubName:S.clubName,stats:S.stats,created:S.created};
+ var fresh=defaultState();for(var k in keep)fresh[k]=keep[k];S=fresh;
+ earn(Math.min(5000000,gain*10000));closeModal();toast("⭐ إرث جديد بدأ! معاك "+S.stars+" نجمة");save();checkAchievements();render()}
+function ensureContracts(){if(S.contractsDay===dayKey()&&S.contracts.length)return;
+ S.contractsDay=dayKey();var base=Math.max(500,perSec(S)*600);var seed=hashStr(dayKey());
+ var kinds=[["taps","انقر "+(200+seed%300)+" مرة","نقرات اليوم",200+seed%300,0],
+  ["earn","اكسب "+fmt(base*3)+" ج.م","أرباح من أي مصدر",base*3,0],
+  ["biz","اشتري "+(3+seed%5)+" مشاريع","مشاريع جديدة اليوم",3+seed%5,0]];
+ S.contracts=kinds.map(function(k,i){return{kind:k[0],title:["عقد تشغيل","عقد أرباح","عقد توسع"][i],desc:k[1],target:k[3],start:contractRaw(k[0]),reward:Math.ceil(base*(1+i)),claimed:false}});
+ if(seededRand(seed)>0.85)S.contracts.push({kind:"earn",title:"👑 عقد أسطوري أسبوعي",desc:"اكسب "+fmt(base*30)+" ج.م",target:base*30,start:contractRaw("earn"),reward:Math.ceil(base*15),claimed:false});
+ save()}
+function contractRaw(kind){if(kind==="taps")return S.stats.taps;if(kind==="biz")return totalBiz(S);return S.totalEarned}
+function contractProgress(c){return Math.max(0,contractRaw(c.kind)-c.start)}
+function contractDone(c){return contractProgress(c)>=c.target}
+function claimContract(i){var c=S.contracts[i];if(!c||c.claimed||!contractDone(c))return;
+ c.claimed=true;S.stats.contracts++;earn(c.reward);S.seasonXP+=30;
+ toast("📜 عقد منجز: +"+fmt(c.reward)+" ج.م");save();checkAchievements();render()}
+
+function assetCard(id,ico,name,price,change,hold,market){
+ var val=hold?hold.qty*price:0;var pl=hold?val-hold.cost:0;
+ return '<div class="card"><div class="row"><div class="ico">'+ico+'</div><div class="grow"><h3>'+name+'</h3>'+
+ '<div class="small">السعر: <span class="gold">'+fmt(price)+' ج.م</span> <span class="'+(change>=0?"pos":"neg")+'">'+pct(change)+'</span>'+
+ (hold?'<br>معاك '+fmt(hold.qty)+' وحدة • القيمة '+fmt(val)+' • <span class="'+(pl>=0?"pos":"neg")+'">'+(pl>=0?"+":"")+fmt(pl)+"</span>":"")+"</div></div></div>"+
+ '<div class="row" style="margin-top:8px"><button class="ghost grow" onclick="trade(\''+market+"','"+id+"',1)\">اشتري 10%</button>"+
+ '<button class="ghost grow" onclick="trade(\''+market+"','"+id+"',0.5)\">اشتري 50%</button>"+
+ '<button class="act grow" '+(hold?"":"disabled")+' onclick="trade(\''+market+"','"+id+"',-1)\">بيع الكل</button></div></div>"}
+function viewMarkets(){var h=chips("markets",[["eg","🇪🇬 السوق المصري"],["global","🌍 السوق العالمي"],["crisis","⚠️ الأزمات"]]);
+ if(ui.sub.markets==="eg"){h+="<h2>🇪🇬 السوق المصري</h2><div class='small'>الأسعار بتتحدث كل 10 دقايق. اشتري رخيص وبيع غالي — من غير عمولة هنا.</div>";
+  EG_ASSETS.forEach(function(a){var p=egPrice(a[0]);h+=assetCard(a[0],a[1],a[2],p.price,p.change,S.egHold[a[0]],"eg")});return h}
+ if(ui.sub.markets==="global"){
+  if(S.totalEarned<2000000){h+='<div class="card"><h3>🔒 السوق العالمي مقفول</h3><div class="small">بيفتح عند ثروة 2 مليون ج.م. ثروتك الحالية: '+fmt(S.totalEarned)+"</div></div>";return h}
+  h+="<h2>🌍 السوق العالمي</h2><div class='small'>6 قطاعات، الأسعار كل 5 دقايق في حدود ±8%، وعمولة 1% على البيع والشراء.</div>";
+  GLOBAL_SECTORS.forEach(function(a){var p=globalPrice(a[0]);h+=assetCard(a[0],a[1],a[2],p.price,p.change,S.globalHold[a[0]],"global")});return h}
+ /* crises */
+ h+="<h2>⚠️ الأزمات الاقتصادية</h2>";
+ if(S.crisis&&S.crisis.until>now()){var mins=Math.ceil((S.crisis.until-now())/60000);
+  h+='<div class="card"><h3 class="neg">⚠️ '+S.crisis.name+'</h3><div class="small">'+S.crisis.desc+'<br>الدخل أقل '+S.crisis.hit+"% لمدة "+mins+" دقيقة كمان."+
+  (S.insurance>now()?"<br>🛡️ التأمين شغال وبيقلل الضرر 70%.":"")+"</div>"+
+  '<div class="row" style="margin-top:8px"><button class="ghost grow" onclick="crisisDefend()">🛡️ دفاع (ادفع '+fmt(Math.max(1000,perSec(S)*300))+")</button>"+
+  '<button class="act grow" onclick="crisisInvest()">💡 استثمر في الفرصة (+30%)</button></div></div>';
+ }else h+='<div class="card"><div class="small">مفيش أزمة دلوقتي. الأزمات بتيجي كل يوم أو يومين وبتقعد 15-30 دقيقة — خليك جاهز بسيولة.</div></div>';
+ var insCost=Math.max(5000,perSec(S)*1800);
+ h+='<div class="card row"><div class="ico">🛡️</div><div class="grow"><h3>تأمين ضد الأزمات</h3><div class="small">بيقلل ضرر الأزمات 70% لمدة 48 ساعة'+(S.insurance>now()?" — شغال حاليًا ✓":"")+'</div></div>'+
+ '<button class="act" '+(S.money>=insCost?"":"disabled")+' onclick="buyInsurance()">'+fmt(insCost)+" ج.م</button></div>";
+ return h}
+function trade(market,id,frac){var p=market==="eg"?egPrice(id):globalPrice(id);
+ var holdMap=market==="eg"?S.egHold:S.globalHold;var comm=market==="global"?0.01:0;
+ if(frac>0){var budget=S.money*(frac===1?0.1:0.5);
+  if(budget<10){toast("فلوسك قليلة للشراء");return}
+  var qty=budget*(1-comm)/p.price;S.money-=budget;
+  var h=holdMap[id]||{qty:0,cost:0};h.qty+=qty;h.cost+=budget;holdMap[id]=h;
+  toast("✅ اشتريت "+fmt(qty)+" وحدة بـ "+fmt(budget)+" ج.م");
+ }else{var hold=holdMap[id];if(!hold)return;var val=hold.qty*p.price*(1-comm);
+  var pl=val-hold.cost;S.money+=val;if(pl>0)S.totalEarned+=pl;delete holdMap[id];
+  toast("💰 بعت بـ "+fmt(val)+" ج.م ("+(pl>=0?"ربح +":"خسارة ")+fmt(pl)+")")}
+ save();render()}
+function maybeCrisis(){if(S.totalEarned<250000)return;
+ if(S.crisis&&S.crisis.until<=now())S.crisis=null;
+ if(!S.crisis&&now()>=S.crisisNext){var c=CRISES[Math.floor(Math.random()*CRISES.length)];
+  S.crisis={name:c[0],desc:c[1],hit:5+Math.floor(Math.random()*16),until:now()+(15+Math.floor(Math.random()*16))*60000};
+  S.crisisNext=now()+(24+Math.random()*24)*3600000;toast("⚠️ أزمة اقتصادية: "+c[0]+"!");save()}}
+function crisisDefend(){var cost=Math.max(1000,perSec(S)*300);
+ if(spend(cost)){S.crisis.hit=Math.max(0,Math.floor(S.crisis.hit/2));toast("🛡️ الدفاع قلل ضرر الأزمة للنص");save();render()}else toast("فلوسك مش كفاية")}
+function crisisInvest(){var amt=S.money*0.2;if(amt<100){toast("محتاج سيولة أكبر");return}
+ S.money-=amt;var back=amt*1.3;earn(back-amt);S.money+=amt;
+ toast("💡 فرصة الأزمة نجحت: +"+fmt(back-amt)+" ج.م ربح");save();render()}
+function buyInsurance(){var cost=Math.max(5000,perSec(S)*1800);
+ if(spend(cost)){S.insurance=now()+48*3600000;toast("🛡️ التأمين اشتغل 48 ساعة");save();render()}}
+var EVENTS=[
+["صفقة عقارية سريعة","سمسار عارض عليك شقة بسعر لقطة بس محتاج قرار دلوقتي.",0.65,3],
+["شركة ناشئة واعدة","شباب عايزين تمويل لتطبيق جديد، الفكرة حلوة والمخاطرة عالية.",0.5,5],
+["مزاد أرض","أرض في مدينة جديدة، المنافسة شرسة.",0.6,2.5],
+["فرصة تصدير","طلبية كبيرة من بره لو مولت الشحنة.",0.7,2],
+["اكتشاف منجم","جيولوجي بيقول فيه ذهب تحت الأرض دي.",0.35,8]];
+function openEvent(){var e=EVENTS[Math.floor(Math.random()*EVENTS.length)];
+ var stake=Math.max(100,S.money*0.1);
+ showModal("<h2>🤔 "+e[0]+"</h2><div class='small'>"+e[1]+"<br>الاستثمار: <b class='gold'>"+fmt(stake)+" ج.م</b> • العائد المحتمل ×"+e[3]+" • فرصة النجاح "+Math.round(e[2]*100)+"%</div>"+
+ '<div class="row" style="margin-top:14px"><button class="act grow" onclick="resolveEvent('+e[2]+","+e[3]+","+stake+')">استثمر</button>'+
+ '<button class="ghost grow" onclick="closeModal()">عدّيها</button></div>')}
+function resolveEvent(chance,mult,stake){if(!spend(stake)){toast("فلوسك مش كفاية");closeModal();return}
+ S.stats.events++;closeModal();
+ if(Math.random()<chance){var win=stake*mult;S.money+=win;S.totalEarned+=win-stake;toast("🎉 القرار نجح! +"+fmt(win-stake)+" ج.م ربح")}
+ else toast("📉 القرار خسر، راح "+fmt(stake)+" ج.م");
+ save();render()}
+
+function ensureMissions(){if(S.missionsWeek===weekKey())return;
+ S.missionsWeek=weekKey();S.missionsClaimed={};
+ S.missions={taps:{start:S.stats.taps,target:2000,reward:Math.max(5000,perSec(S)*3600),title:"انقر 2000 مرة"},
+  biz:{start:totalBiz(S),target:25,reward:Math.max(10000,perSec(S)*7200),title:"اشتري 25 مشروع"},
+  earn:{start:S.totalEarned,target:Math.max(100000,perSec(S)*86400),reward:Math.max(20000,perSec(S)*14400),title:"اكسب ثروة كبيرة الأسبوع ده"}};
+ save()}
+function missionProgress(k){var m=S.missions[k];var raw=k==="taps"?S.stats.taps:k==="biz"?totalBiz(S):S.totalEarned;return Math.max(0,raw-m.start)}
+function viewAct(){var h=chips("act",[["daily","📅 اليومي والأسبوعي"],["mini","🎮 ألعاب صغيرة"],["season","🌴 الموسم"],["ach","🏆 الإنجازات"]]);
+ if(ui.sub.act==="daily"){ensureMissions();
+  h+="<h2>🎯 مهام الأسبوع</h2>";
+  Object.keys(S.missions).forEach(function(k){var m=S.missions[k];var p=missionProgress(k);var done=p>=m.target;
+   h+='<div class="card row"><div class="ico">🎯</div><div class="grow"><h3>'+m.title+'</h3><div class="small">التقدم: '+fmt(Math.min(p,m.target))+" / "+fmt(m.target)+" • المكافأة "+fmt(m.reward)+" ج.م</div></div>"+
+   (S.missionsClaimed[k]?'<span class="tag">تم ✓</span>':'<button class="act" '+(done?"":"disabled")+' onclick="claimMission(\''+k+'\')">'+(done?"استلم":"لسه")+"</button>")+"</div>"});
+  h+='<h2>⏱️ تحديات سريعة</h2><div class="card"><div class="small">انقر 50 مرة في 20 ثانية واكسب مكافأة على قد دخلك.</div>'+
+  '<button class="act" onclick="startTapChallenge()">ابدأ التحدي</button> <span id="chalInfo" class="small"></span></div>';
+  return h}
+ if(ui.sub.act==="mini"){
+  if(S.miniDay!==dayKey()){S.miniDay=dayKey();S.miniCash=0}
+  var cap=Math.max(10000,perSec(S)*3600);
+  h+="<h2>🎮 ألعاب صغيرة</h2><div class='small'>أرباح النهاردة: "+fmt(S.miniCash)+" / "+fmt(cap)+" ج.م (حد يومي عشان التوازن)</div>";
+  [["math","🧮","حساب سريع","حل مسائل بسرعة"],["memory","🧠","ذاكرة الأزواج","طابق الكروت"],["negotiate","🤝","سيد التفاوض","اختار العرض الصح"],["trader","📈","متداول الأسهم","السعر هيطلع ولا ينزل؟"],["tycoon","🏭","قطب الأعمال","ابنِ أكبر إمبراطورية في 15 ثانية"]].forEach(function(g){
+   h+='<div class="card row"><div class="ico">'+g[1]+'</div><div class="grow"><h3>'+g[2]+'</h3><div class="small">'+g[3]+(S.miniBest[g[0]]?" • أفضل نتيجة: "+S.miniBest[g[0]]:"")+'</div></div>'+
+   '<button class="act" onclick="playMini(\''+g[0]+'\')">العب</button></div>'});
+  return h}
+ if(ui.sub.act==="season"){
+  var day=Math.floor((now()-S.seasonStart)/864e5)+1;var level=Math.min(30,Math.floor(S.seasonXP/100)+1);
+  h+='<h2>🌴 موسم النيل الذهبي</h2><div class="card"><div class="small">موسم 30 يوم مجاني بالكامل — اليوم '+Math.min(day,30)+" من 30 • مستواك "+level+" / 30 • نقاط الموسم "+Math.floor(S.seasonXP)+"</div>"+
+  '<div class="bar"><i style="width:'+(level/30*100)+'%"></i></div></div>';
+  for(var lv=5;lv<=30;lv+=5){var claimed=S.seasonClaimed[lv];
+   h+='<div class="card row"><div class="ico">🎁</div><div class="grow"><h3>مكافأة مستوى '+lv+'</h3><div class="small">'+fmt(Math.max(5000,perSec(S)*1800)*lv/5)+" ج.م"+(lv===30?" + قطعة متحف موسمية":"")+"</div></div>"+
+   (claimed?'<span class="tag">تم ✓</span>':'<button class="act" '+(level>=lv?"":"disabled")+' onclick="claimSeason('+lv+')">'+(level>=lv?"استلم":"مقفل")+"</button>")+"</div>"}
+  return h}
+ h+="<h2>🏆 الإنجازات ("+Object.keys(S.achievements).length+"/"+ACHIEVEMENTS.length+")</h2>";
+ ACHIEVEMENTS.forEach(function(a){var got=!!S.achievements[a[0]];
+  h+='<div class="card row"><div class="ico">'+(got?"🏆":"🔒")+'</div><div class="grow"><h3>'+a[1]+'</h3><div class="small">'+a[2]+"</div></div>"+
+  '<span class="tag">'+(got?"تم ✓":"لسه")+"</span></div>"});
+ return h}
+function claimMission(k){var m=S.missions[k];if(S.missionsClaimed[k]||missionProgress(k)<m.target)return;
+ S.missionsClaimed[k]=true;earn(m.reward);S.seasonXP+=50;toast("🎯 مهمة منجزة: +"+fmt(m.reward)+" ج.م");save();render()}
+function claimSeason(lv){if(S.seasonClaimed[lv])return;S.seasonClaimed[lv]=true;
+ var reward=Math.max(5000,perSec(S)*1800)*lv/5;earn(reward);if(lv===30)grantPiece("موسم النيل الذهبي");
+ toast("🌴 مكافأة موسم: +"+fmt(reward)+" ج.م");save();render()}
+var chal=null;
+function startTapChallenge(){chal={count:0,until:now()+20000};
+ showModal('<h2 style="text-align:center">⏱️ تحدي النقر</h2><div style="text-align:center" class="small">انقر 50 مرة قبل ما الوقت يخلص!</div>'+
+ '<div class="tapwrap"><button id="tapBtn" onclick="chalTap()">👆<br><span id="chalCount">0</span>/50</button></div>'+
+ '<div style="text-align:center" class="small" id="chalTime"></div>');
+ chal.timer=setInterval(function(){var left=Math.ceil((chal.until-now())/1000);var el=$("chalTime");
+  if(el)el.textContent="باقي "+Math.max(0,left)+" ثانية";
+  if(left<=0)endChallenge(false)},250)}
+function chalTap(){if(!chal)return;chal.count++;var el=$("chalCount");if(el)el.textContent=chal.count;
+ if(chal.count>=50)endChallenge(true)}
+function endChallenge(won){if(!chal)return;clearInterval(chal.timer);chal=null;closeModal();
+ if(won){var reward=Math.max(2000,perSec(S)*900);earn(reward);toast("⏱️ تحدي ناجح: +"+fmt(reward)+" ج.م");save();render()}
+ else toast("⏱️ الوقت خلص، حاول تاني")}
+function miniReward(score,game){if(S.miniDay!==dayKey()){S.miniDay=dayKey();S.miniCash=0}
+ var cap=Math.max(10000,perSec(S)*3600);var amt=Math.min(cap-S.miniCash,Math.max(100,perSec(S)*60)*score);
+ if(amt>0){earn(amt);S.miniCash+=amt}
+ S.stats.miniPlayed++;if(!S.miniBest[game]||score>S.miniBest[game])S.miniBest[game]=score;
+ if(score>=8&&Math.random()<0.5)grantPiece("ألعاب صغيرة");
+ save();return Math.max(0,amt)}
+function playMini(game){
+ if(game==="math"){var a=3+Math.floor(Math.random()*40),b=3+Math.floor(Math.random()*40),op=Math.random()<0.5?"+":"×";
+  var ans=op==="+"?a+b:a*b;var opts=[ans,ans+2,ans-3,ans+10].sort(function(){return Math.random()-0.5});
+  showModal("<h2>🧮 حساب سريع</h2><div style='text-align:center;font-size:34px' class='gold'>"+a+" "+op+" "+b+" = ؟</div>"+
+  '<div class="grid" style="margin-top:14px">'+opts.map(function(o){return '<button class="ghost" onclick="miniAnswer('+(o===ans)+",'math')\">"+o+"</button>"}).join("")+"</div>");return}
+ if(game==="trader"){var up=Math.random()<0.5;
+  showModal("<h2>📈 متداول الأسهم</h2><div class='small'>سهم شركة كبيرة على المحك — تتوقع يطلع ولا ينزل؟</div>"+
+  '<div class="row" style="margin-top:14px"><button class="act grow" onclick="miniAnswer('+up+",'trader')\">📈 هيطلع</button>"+
+  '<button class="ghost grow" onclick="miniAnswer('+(!up)+",'trader')\">📉 هينزل</button></div>");return}
+ if(game==="negotiate"){var good=Math.floor(Math.random()*3);
+  var offers=["عرض سريع بمكسب صغير مضمون","عرض متوسط بمخاطرة محسوبة","عرض ضخم بس شروطه غامضة"];
+  showModal("<h2>🤝 سيد التفاوض</h2><div class='small'>قدامك 3 عروض، واحد بس هو الصح فعلًا. اختار بحكمة:</div>"+
+  offers.map(function(o,i){return '<button class="ghost" style="width:100%;margin:6px 0" onclick="miniAnswer('+(i===good)+",'negotiate')\">"+o+"</button>"}).join(""));return}
+ if(game==="memory"){var icons=["💎","👑","🏆","💰"];var deck=icons.concat(icons).sort(function(){return Math.random()-0.5});
+  window._mem={deck:deck,open:[],matched:0,moves:0};
+  showModal("<h2>🧠 ذاكرة الأزواج</h2><div class='memgrid'>"+deck.map(function(ic,i){
+   return '<button id="mem'+i+'" onclick="memFlip('+i+')">؟</button>'}).join("")+"</div><div class='small' id='memInfo'>طابق الأربع أزواج</div>");return}
+ if(game==="tycoon"){window._tyc={count:0,until:now()+15000};
+  showModal('<h2 style="text-align:center">🏭 قطب الأعمال</h2><div class="small" style="text-align:center">ابنِ أكبر عدد مشاريع في 15 ثانية!</div>'+
+  '<div class="tapwrap"><button id="tapBtn" onclick="tycTap()">🏢<br><span id="tycCount">0</span></button></div>');
+  window._tyc.timer=setInterval(function(){if(now()>=window._tyc.until){clearInterval(window._tyc.timer);
+   var score=Math.min(10,Math.floor(window._tyc.count/8));closeModal();
+   var amt=miniReward(score,"tycoon");toast("🏭 بنيت "+window._tyc.count+" مشروع — كسبت "+fmt(amt)+" ج.م");render()}},300);return}
+}
+function tycTap(){window._tyc.count++;var el=$("tycCount");if(el)el.textContent=window._tyc.count}
+function memFlip(i){var m=window._mem;if(!m||m.open.indexOf(i)>=0)return;var btn=$("mem"+i);
+ if(btn.textContent!=="؟")return;btn.textContent=m.deck[i];m.open.push(i);
+ if(m.open.length===2){m.moves++;var a=m.open[0],b=m.open[1];m.open=[];
+  if(m.deck[a]===m.deck[b]){m.matched++;if(m.matched===4){var score=Math.max(3,12-m.moves);
+    setTimeout(function(){closeModal();var amt=miniReward(score,"memory");
+     toast("🧠 خلصت في "+m.moves+" حركة — كسبت "+fmt(amt)+" ج.م");render()},500)}}
+  else setTimeout(function(){$("mem"+a).textContent="؟";$("mem"+b).textContent="؟"},650)}}
+function miniAnswer(ok,game){closeModal();var score=ok?8:2;var amt=miniReward(score,game);
+ toast(ok?"🎉 صح! كسبت "+fmt(amt)+" ج.م":"😅 غلط، كسبت "+fmt(amt)+" ج.م بس");render()}
+
+function viewMore(){var h=chips("more",[["museum","🏛️ المتحف"],["auction","🔨 المزادات"],["national","🇪🇬 مشاريع قومية"],["club","🤝 النادي"],["save","💾 الحفظ"]]);
+ if(ui.sub.more==="museum"){var pieces=Object.keys(S.museum);
+  h+="<h2>🏛️ متحف الثروة</h2><div class='small'>"+pieces.length+" قطعة • شظايا: "+S.shards+" • القطع بتفضل معاك حتى بعد الإرث، وقيمتها تقديرية مش للبيع.</div>";
+  if(S.shards>=20)h+='<button class="act" onclick="craftPiece()">اصنع قطعة بـ20 شظية</button>';
+  if(!pieces.length)h+='<div class="card"><div class="small">لسه مفيش قطع. اكسب إنجازات والعب عجلة الحظ والمزادات والألعاب الصغيرة عشان تجمع كنوز.</div></div>';
+  pieces.forEach(function(id){var p=S.museum[id];
+   h+='<div class="card row"><div class="ico">'+["🪙","💎","🚗","🖼️","⌚","🏺","📟","👑"][p.sec]+'</div><div class="grow"><h3>'+p.name+'</h3>'+
+   '<div class="small">'+MUSEUM_SECTIONS[p.sec]+" • "+RARITIES[p.rar]+" • من: "+p.src+"</div></div>"+
+   '<button class="ghost" onclick="favPiece(\''+id+'\')">'+(S.museumFav[id]?"⭐":"☆")+"</button></div>"});
+  return h}
+ if(ui.sub.more==="auction"){ensureAuction();var a=S.auction;
+  var left=Math.max(0,Math.ceil((a.until-now())/1000));
+  h+='<h2>🔨 مزادات مصرية <span class="tag npc">وضع NPC — منافسين كمبيوتر</span></h2>'+
+  '<div class="card"><h3>'+a.lot+'</h3><div class="small">أعلى مزايدة: <span class="gold">'+fmt(a.bid)+' ج.م</span> ('+(a.leader==="you"?"إنت 🏆":"منافس NPC")+")<br>الوقت الباقي: <span id='aucTime'>"+left+"</span> ثانية • المزايدة ضد كمبيوتر، مش لاعبين حقيقيين.</div>"+
+  '<button class="act" '+(S.money>=a.bid*1.1?"":"disabled")+' onclick="bidAuction()">زايد بـ '+fmt(Math.ceil(a.bid*1.1))+" ج.م</button></div>"+
+  '<div class="small">لو كسبت، القطعة بتروح متحفك. لو خسرت، فلوسك المحجوزة بترجعلك كاملة. المزايدة في آخر ثواني بتمد الوقت 30 ثانية.</div>';
+  return h}
+ if(ui.sub.more==="national"){
+  h+='<h2>🇪🇬 مشاريع قومية <span class="tag npc">تقدم فردي على جهازك</span></h2><div class="small">7 مشاريع عملاقة × 5 مراحل. موّل المراحل واكسب مكافآت وقطع متحف. ده تقدمك الشخصي، مش لاعبين تانيين.</div>';
+  NATIONAL.forEach(function(n,i){var stage=S.national[i];var target=n[3]*Math.pow(3,stage);
+   h+='<div class="card row"><div class="ico">'+n[0]+'</div><div class="grow"><h3>'+n[1]+'</h3><div class="small">'+n[2]+"<br>المرحلة "+Math.min(stage+1,5)+" / 5"+(stage>=5?" — مكتمل ✓":" • التمويل المطلوب: "+fmt(target)+" ج.م (دفعت "+fmt(S.nationalPaid[i])+")")+"</div></div>"+
+   (stage<5?'<button class="act" '+(S.money>0?"":"disabled")+' onclick="fundNational('+i+')">موّل</button>':'<span class="tag">🏆</span>')+"</div>"});
+  return h}
+ if(ui.sub.more==="club"){
+  h+='<h2>🤝 نادي الأعمال <span class="tag npc">نادي محلي فردي</span></h2>';
+  if(!S.clubName){h+='<div class="card"><div class="small">اعمل ناديك الخاص ومشروع جماعي تموّله بنفسك وتكسب مكافآت. بصراحة: ده نادي محلي على جهازك، مفيش أعضاء حقيقيين تانيين في نسخة الـAPK.</div>'+
+   '<input type="text" id="clubInput" placeholder="اسم النادي" maxlength="30" style="margin:10px 0">'+
+   '<button class="act" onclick="createClub()">إنشاء النادي</button></div>'}
+  else{var target=1000000*Math.pow(4,S.clubProject);
+   h+='<div class="card"><h3>🤝 '+S.clubName+'</h3><div class="small">المشروع الجماعي رقم '+(S.clubProject+1)+" • ساهمت بـ "+fmt(S.clubContributed)+" / "+fmt(target)+" ج.م</div>"+
+   '<div class="bar"><i style="width:'+Math.min(100,S.clubContributed/target*100)+'%"></i></div>'+
+   '<button class="act" '+(S.money>0?"":"disabled")+' onclick="fundClub()">ساهم بـ10% من فلوسك</button></div>'}
+  return h}
+ /* save */
+ h+='<h2>💾 الحفظ والإعدادات</h2><div class="card"><div class="small">✅ الحفظ التلقائي شغال على موبايلك كل ثواني — اقفل وافتح هتلاقي تقدمك زي ما هو، ومن غير إنترنت. تقدم النسخة دي منفصل عن نسخة Muse.</div></div>'+
+ '<div class="card"><h3>كود الحفظ (نسخة احتياطية)</h3><textarea id="saveCode" rows="3" placeholder="الكود هيظهر هنا أو الصق كود قديم للاستيراد"></textarea>'+
+ '<div class="row" style="margin-top:8px"><button class="ghost grow" onclick="exportSave()">إظهار كودي</button>'+
+ '<button class="ghost grow" onclick="importSave()">استيراد الكود</button></div></div>'+
+ '<div class="card"><h3>مشاركة النتيجة</h3><div class="small">'+shareText()+'</div>'+
+ '<button class="ghost" onclick="copyShare()">نسخ النص</button></div>'+
+ '<div class="card"><h3 class="neg">تصفير اللعبة</h3><div class="small">هيمسح كل تقدمك نهائيًا من الجهاز.</div>'+
+ '<button class="ghost danger" onclick="confirmReset()">تصفير نهائي</button></div>'+
+ '<div class="small" style="text-align:center">المليونير — نسخة APK مدمجة أوفلاين v2.0</div>';
+ return h}
+function favPiece(id){S.museumFav[id]=!S.museumFav[id];save();render()}
+function craftPiece(){if(S.shards<20)return;S.shards-=20;var p=grantPiece("صناعة بالشظايا");
+ toast(p?"🏛️ قطعة جديدة: "+p.name:"طلعت مكررة، رجعتلك شظايا");save();render()}
+function ensureAuction(){if(S.auction&&S.auction.until>now())return;
+ if(S.auction&&S.auction.until<=now()){var a=S.auction;
+  if(a.leader==="you"){S.stats.auctionsWon++;grantPiece("مزاد: "+a.lot);toast("🔨 كسبت المزاد! القطعة راحت متحفك")}
+  else if(a.escrow>0){S.money+=a.escrow;toast("🔨 خسرت المزاد، ورجعتلك فلوسك "+fmt(a.escrow)+" ج.م")}
+  S.auction=null;checkAchievements()}
+ var lots=["تمثال فرعوني نادر","عملة ذهبية من عهد الملكية","ساعة جيب أثرية","لوحة لفنان مصري عالمي","خاتم زمرد ملكي","سيارة كلاسيك 1960","مخطوطة تاريخية","تاج مرصع بالألماس"];
+ var base=Math.max(1000,perSec(S)*300);
+ S.auction={lot:lots[Math.floor(Math.random()*lots.length)],bid:Math.ceil(base),leader:"npc",escrow:0,until:now()+180000};
+ save()}
+function bidAuction(){ensureAuction();var a=S.auction;var amt=Math.ceil(a.bid*1.1);
+ if(!spend(amt-a.escrow)){toast("فلوسك مش كفاية");return}
+ a.escrow=amt;a.bid=amt;a.leader="you";
+ if(a.until-now()<30000)a.until=now()+30000;
+ /* NPC counter-bid */
+ if(Math.random()<0.55){setTimeout(function(){if(S.auction&&S.auction.leader==="you"&&S.auction.until>now()){
+   S.auction.bid=Math.ceil(S.auction.bid*1.08);S.auction.leader="npc";
+   if(S.auction.until-now()<30000)S.auction.until=now()+30000;
+   toast("🔨 منافس NPC زايد عليك!");save();if(ui.tab==="more")render()}},2500+Math.random()*4000)}
+ save();render()}
+function fundNational(i){var stage=S.national[i];if(stage>=5)return;
+ var target=NATIONAL[i][3]*Math.pow(3,stage);var need=target-S.nationalPaid[i];
+ var amt=Math.min(need,Math.max(need*0.25,S.money*0.5));if(amt<=0||!spend(amt)){toast("فلوسك مش كفاية");return}
+ S.nationalPaid[i]+=amt;
+ if(S.nationalPaid[i]>=target){S.national[i]++;S.nationalPaid[i]=0;
+  var reward=target*0.4;earn(reward);grantPiece("مشروع قومي: "+NATIONAL[i][1]);
+  if(S.national[i]>=5)S.nationalDone++;
+  toast("🇪🇬 مرحلة اكتملت! مكافأة +"+fmt(reward)+" ج.م وقطعة متحف")}
+ save();checkAchievements();render()}
+function createClub(){var v=$("clubInput").value.trim();if(!v){toast("اكتب اسم النادي الأول");return}
+ S.clubName=v;save();render()}
+function fundClub(){var target=1000000*Math.pow(4,S.clubProject);var amt=S.money*0.1;
+ if(amt<10){toast("فلوسك قليلة");return}S.money-=amt;S.clubContributed+=amt;
+ if(S.clubContributed>=target){var reward=target*0.5;earn(reward);S.clubProject++;S.clubContributed=0;grantPiece("نادي الأعمال");
+  toast("🤝 مشروع النادي اكتمل! +"+fmt(reward)+" ج.م")}
+ save();render()}
+function shareText(){var st=stageFor(S.totalEarned);
+ return "👑 أنا وصلت للقب «"+st.cur[1]+"» في لعبة المليونير بثروة "+fmt(S.totalEarned)+" ج.م و"+totalBiz(S)+" مشروع! تقدر تعديني؟"}
+function copyShare(){var t=shareText();if(navigator.clipboard)navigator.clipboard.writeText(t);
+ toast("📋 النص اتنسخ، الصقه في واتساب")}
+function exportSave(){$("saveCode").value=encodeSave(S);toast("💾 ده كود حفظك، احتفظ بيه بره اللعبة")}
+function importSave(){try{var s=decodeSave($("saveCode").value);S=s;save();toast("✅ تم استيراد الحفظ");render()}
+ catch(e){toast("⚠️ الكود مش صالح")}}
+function confirmReset(){showModal("<h2 class='neg'>تصفير نهائي؟</h2><div class='small'>كل تقدمك على الجهاز هيتمسح ومش هيرجع. متأكد تمامًا؟</div>"+
+ '<div class="row" style="margin-top:14px"><button class="ghost danger grow" onclick="doReset()">أيوه، صفّر كل حاجة</button>'+
+ '<button class="act grow" onclick="closeModal()">لا، إلغاء</button></div>')}
+function doReset(){S=defaultState();try{localStorage.removeItem(SAVE_KEY)}catch(e){}
+ save();closeModal();ui.tab="home";toast("تم التصفير، بداية جديدة");render()}
+function showModal(html){$("modalBox").innerHTML=html;$("modal").style.display="flex"}
+function closeModal(){$("modal").style.display="none"}
+
+function dailyUpkeep(){
+ if(S.staffPaidDay!==dayKey()&&staffSalary(S)>0){
+  if(S.money>=staffSalary(S)){S.money-=staffSalary(S);S.staffUnpaid=false;S.staffPaidDay=dayKey();
+   toast("💼 اتخصمت مرتبات الفريق: "+fmt(staffSalary(S))+" ج.م")}
+  else if(!S.staffUnpaid){S.staffUnpaid=true;toast("⚠️ مقدرتش تدفع مرتبات الفريق — مكافآتهم وقفت مؤقتًا")}
+ }
+ maybeCrisis()}
+function init(){
+ load();
+ var awayMs=now()-(S.lastSeen||now());
+ dailyUpkeep();ensureContracts();ensureMissions();ensureAuction();
+ render();
+ if(awayMs>10*60*1000&&perSec(S)>0){
+  var secs=Math.min(awayMs/1000,8*3600);var gain=perSec(S)*secs*0.5;
+  if(gain>0){earn(gain);showModal("<h2>🌙 أهلًا بعودتك!</h2><div class='small'>إمبراطوريتك اشتغلت وانت غايب وكسبت <b class='gold'>"+fmt(gain)+" ج.م</b> (50% من الدخل، بحد أقصى 8 ساعات).</div>"+
+   '<button class="act" style="width:100%;margin-top:14px" onclick="closeModal()">استلم وكمّل</button>');save();render()}}
+ setInterval(function(){var inc=perSec(S);if(inc>0){S.money+=inc;S.totalEarned+=inc}
+  updateHud();
+  var at=$("aucTime");if(at&&S.auction){var left=Math.max(0,Math.ceil((S.auction.until-now())/1000));at.textContent=left;
+   if(left<=0){ensureAuction();render()}}
+ },1000);
+ setInterval(function(){save();dailyUpkeep()},5000);
+ document.addEventListener("visibilitychange",function(){if(document.hidden)save()});
+ window.addEventListener("beforeunload",save);
+}
+if(typeof document!=="undefined"&&document.getElementById("app"))init();
+if(typeof module!=="undefined"&&module.exports){module.exports={fmt:fmt,defaultState:defaultState,migrate:migrate,serialize:serialize,deserialize:deserialize,encodeSave:encodeSave,decodeSave:decodeSave,perSec:perSec,tapValue:tapValue,bizCost:bizCost,stageFor:stageFor,multipliers:multipliers,totalBiz:totalBiz,BUSINESSES:BUSINESSES,STAGES:STAGES}}
+</script>
+</body>
+</html>
